@@ -560,6 +560,89 @@
             width: 0;
         }
 
+        /* Certifications */
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .cert-card {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .cert-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.15);
+        }
+
+        .cert-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .cert-issuer {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--primary);
+        }
+
+        .cert-year {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .cert-card h3 {
+            font-size: 1rem;
+            line-height: 1.4;
+            margin: 0;
+        }
+
+        .cert-program {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .cert-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: auto;
+            padding-top: 6px;
+        }
+
+        .cert-tags span {
+            font-size: 0.68rem;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.07);
+            color: var(--text-muted);
+        }
+
+        .cert-link {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .cert-link:hover {
+            text-decoration: underline;
+        }
+
         /* Articles */
         .articles-grid {
             display: grid;
@@ -801,6 +884,7 @@
             <a href="#about">About</a>
             <a href="#projects">Projects</a>
             <a href="#skills">Skills</a>
+            <a href="#certifications">Certifications</a>
             <a href="#articles">Articles</a>
             <a href="#contact">Contact</a>
             <a href="#cv">CV</a>
@@ -962,6 +1046,173 @@
                     <div class="skill-name"><span>AI Integration</span><span>80%</span></div>
                     <div class="skill-bar"><div class="skill-progress" data-width="80"></div></div>
                 </div>
+            </div>
+        </section>
+
+        <section id="certifications">
+            <h2>Certifications</h2>
+            <div class="certs-grid">
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Anthropic</span>
+                        <span class="cert-year">Dec 2026</span>
+                    </div>
+                    <h3>AI Fluency: Framework and Foundations</h3>
+                    <p class="cert-program">Claude Academy</p>
+                    <div class="cert-tags"><span>AI Fluency</span><span>AI Practice</span></div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Anthropic</span>
+                        <span class="cert-year">Dec 2026</span>
+                    </div>
+                    <h3>Claude 101</h3>
+                    <p class="cert-program">Claude Academy</p>
+                    <div class="cert-tags"><span>Claude</span><span>AI Tooling</span></div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Bayt.com</span>
+                        <span class="cert-year">Oct 2026</span>
+                    </div>
+                    <h3>Bayt.com Certified Recruiter</h3>
+                    <p class="cert-program">Valid through Oct 2027</p>
+                    <div class="cert-tags"><span>Recruiting</span><span>HR Tech</span></div>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">May 2024</span>
+                    </div>
+                    <h3>Software Architecture &amp; Design of Modern Large Scale Systems</h3>
+                    <p class="cert-program">Scalable system design</p>
+                    <div class="cert-tags"><span>System Design</span><span>Scalability</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-17276530-eee0-494b-a188-b9e73a6f62ba/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Jun 2024</span>
+                    </div>
+                    <h3>The Complete Cloud Computing Software Architecture Patterns</h3>
+                    <p class="cert-program">Cloud architecture patterns</p>
+                    <div class="cert-tags"><span>Cloud</span><span>Patterns</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-b5b8bf32-8147-43d2-9b88-402bbc84069e/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Jan 2024</span>
+                    </div>
+                    <h3>Architect SaaS Applications — Unique Challenges &amp; Solutions</h3>
+                    <p class="cert-program">Multi-tenant SaaS architecture</p>
+                    <div class="cert-tags"><span>SaaS</span><span>Multi-tenancy</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-9c4afbd6-0931-4138-9adb-dbf35b67443c/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Mar 2024</span>
+                    </div>
+                    <h3>Fundamentals of Database Engineering</h3>
+                    <p class="cert-program">Storage, indexing, and query internals</p>
+                    <div class="cert-tags"><span>Databases</span><span>PostgreSQL</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-3f5e6f1b-2db7-48df-a604-9f29b2805e68/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Mar 2024</span>
+                    </div>
+                    <h3>Practical Encryption</h3>
+                    <p class="cert-program">Applied cryptography</p>
+                    <div class="cert-tags"><span>Encryption</span><span>Security</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-629b5d31-0a7a-4d95-90d4-9f7e97a315e0/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Feb 2024</span>
+                    </div>
+                    <h3>Fundamentals of Network Engineering</h3>
+                    <p class="cert-program">Networking fundamentals</p>
+                    <div class="cert-tags"><span>Networking</span><span>TCP/IP</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-fa4fe9c1-46b9-478e-a37b-b6b271fcbf4b/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Apr 2024</span>
+                    </div>
+                    <h3>Software Testing Masterclass — From Novice to Expert</h3>
+                    <p class="cert-program">Test design and quality practices</p>
+                    <div class="cert-tags"><span>Testing</span><span>QA</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-af5ea5fb-ee39-43c9-9694-0a99a905ea19/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Jul 2024</span>
+                    </div>
+                    <h3>Complete Vue.js 3 (Composition API, Vue Router, Vuex)</h3>
+                    <p class="cert-program">Modern frontend development</p>
+                    <div class="cert-tags"><span>Vue.js</span><span>Frontend</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-9ebd652f-8051-45c1-b466-28389f82262c/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Feb 2024</span>
+                    </div>
+                    <h3>Complete Introduction to Google/Looker Data Studio</h3>
+                    <p class="cert-program">Data analysis and dashboards</p>
+                    <div class="cert-tags"><span>Data Analysis</span><span>Dashboards</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-6f6fc019-b587-4842-856c-45a730971287/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Sep 2024</span>
+                    </div>
+                    <h3>Business Writing &amp; Technical Writing Immersion</h3>
+                    <p class="cert-program">Technical documentation</p>
+                    <div class="cert-tags"><span>Technical Writing</span><span>Documentation</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-a5f3e8c9-8809-498e-874e-9f6e38876b64/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Mar 2024</span>
+                    </div>
+                    <h3>Master Google Sheets</h3>
+                    <p class="cert-program">Spreadsheet data modeling</p>
+                    <div class="cert-tags"><span>Spreadsheets</span><span>Data</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-f145a8b6-b920-40a9-86e1-3c1a7c7393e7/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
+
+                <article class="cert-card">
+                    <div class="cert-top">
+                        <span class="cert-issuer">Udemy</span>
+                        <span class="cert-year">Jul 2024</span>
+                    </div>
+                    <h3>Time Management Mastery: Do More, Stress Less</h3>
+                    <p class="cert-program">Prioritization and focus</p>
+                    <div class="cert-tags"><span>Time Management</span><span>Working Style</span></div>
+                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-bb976735-b526-46f6-a464-ac4181664917/" target="_blank" rel="noreferrer">Verify credential →</a>
+                </article>
             </div>
         </section>
 
