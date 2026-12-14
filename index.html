@@ -560,59 +560,172 @@
             width: 0;
         }
 
-        /* Certifications */
-        .certs-grid {
+        /* Certifications rail */
+        .certs-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 14px;
+        }
+
+        .certs-count {
+            margin: 0;
+            font-size: 0.78rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .certs-count strong {
+            color: var(--text);
+            font-weight: 600;
+            margin-right: 6px;
+        }
+
+        .certs-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .certs-pos {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.04em;
+        }
+
+        .rail-btn {
+            width: 42px;
+            height: 42px;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 20px;
+            place-items: center;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 50%;
+            background: transparent;
+            color: var(--text);
+            font-size: 1rem;
+            line-height: 1;
+            cursor: pointer;
+            transition: border-color 0.25s, color 0.25s, background 0.25s;
+        }
+
+        .rail-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(0, 212, 255, 0.07);
+        }
+
+        .rail-btn:disabled {
+            opacity: 0.28;
+            cursor: default;
+        }
+
+        .certs-rail {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            padding: 4px 4px 18px;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            cursor: grab;
+        }
+
+        .certs-rail::-webkit-scrollbar {
+            display: none;
+        }
+
+        .certs-rail.is-dragging {
+            cursor: grabbing;
+            scroll-snap-type: none;
+            scroll-behavior: auto;
+        }
+
+        .certs-rail.is-dragging .cert-card {
+            pointer-events: none;
+        }
+
+        .certs-rail:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 4px;
+            border-radius: 18px;
         }
 
         .cert-card {
+            position: relative;
+            flex: 0 0 clamp(268px, 30vw, 350px);
+            min-height: 232px;
             display: flex;
             flex-direction: column;
             gap: 8px;
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 10px;
-            padding: 20px;
-            backdrop-filter: blur(10px);
+            padding: 22px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 16px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.015));
+            scroll-snap-align: start;
             transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .cert-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 2px;
+            border-radius: 2px;
+            background: linear-gradient(90deg, var(--tint, var(--primary)), transparent);
         }
 
         .cert-card:hover {
             transform: translateY(-4px);
-            border-color: var(--primary);
-            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.15);
+            border-color: rgba(0, 212, 255, 0.35);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
         }
+
+        .cert-card[data-issuer="anthropic"] { --tint: #d97757; }
+        .cert-card[data-issuer="bayt"] { --tint: #2f8fd8; }
+        .cert-card[data-issuer="udemy"] { --tint: #a435f0; }
 
         .cert-top {
             display: flex;
-            align-items: center;
+            align-items: baseline;
             justify-content: space-between;
             gap: 10px;
         }
 
         .cert-issuer {
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.16em;
             text-transform: uppercase;
-            color: var(--primary);
+            color: var(--tint, var(--primary));
         }
 
         .cert-year {
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
         }
 
-        .cert-card h3 {
-            font-size: 1rem;
+        .cert-title {
+            margin: 2px 0 0;
+            font-size: 1.02rem;
+            font-weight: 600;
             line-height: 1.4;
-            margin: 0;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .cert-program {
-            font-size: 0.78rem;
+            margin: 0;
+            font-size: 0.82rem;
             color: var(--text-muted);
         }
 
@@ -620,27 +733,73 @@
             display: flex;
             flex-wrap: wrap;
             gap: 6px;
-            margin-top: auto;
-            padding-top: 6px;
+            margin-top: 6px;
         }
 
         .cert-tags span {
             font-size: 0.68rem;
             padding: 3px 9px;
             border-radius: 999px;
-            background: rgba(255, 255, 255, 0.07);
+            background: rgba(255, 255, 255, 0.06);
             color: var(--text-muted);
         }
 
-        .cert-link {
-            font-size: 0.8rem;
+        .cert-foot {
+            margin-top: auto;
+            padding-top: 12px;
+            font-size: 0.78rem;
             font-weight: 600;
             color: var(--primary);
             text-decoration: none;
         }
 
-        .cert-link:hover {
+        .cert-foot:hover {
             text-decoration: underline;
+        }
+
+        .cert-foot.is-id {
+            font-weight: 500;
+            color: var(--text-muted);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+            font-size: 0.72rem;
+            letter-spacing: 0.02em;
+        }
+
+        .certs-progress {
+            position: relative;
+            height: 3px;
+            margin-top: 2px;
+            border-radius: 3px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+
+        .certs-progress span {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 30%;
+            border-radius: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: margin-left 0.15s linear;
+        }
+
+        @media (max-width: 600px) {
+            .cert-card {
+                flex-basis: min(78vw, 300px);
+                padding: 20px;
+            }
+
+            .rail-btn {
+                display: none;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .certs-rail {
+                scroll-behavior: auto;
+            }
         }
 
         /* Articles */
@@ -1103,171 +1262,172 @@
             </div>
         </section>
 
-        <section id="certifications">
+                <section id="certifications">
             <h2>Certifications</h2>
-            <div class="certs-grid">
-                <article class="cert-card">
+
+            <div class="certs-toolbar">
+                <p class="certs-count"><strong>15</strong> credentials</p>
+                <div class="certs-nav">
+                    <span class="certs-pos" id="certs-pos" aria-live="polite">01 / 15</span>
+                    <button class="rail-btn" type="button" data-dir="-1" aria-label="Previous certifications">←</button>
+                    <button class="rail-btn" type="button" data-dir="1" aria-label="Next certifications">→</button>
+                </div>
+            </div>
+
+            <div class="certs-rail" id="certs-rail" role="region" aria-label="Certifications carousel" tabindex="0">
+                <article class="cert-card" data-issuer="anthropic">
                     <div class="cert-top">
                         <span class="cert-issuer">Anthropic</span>
                         <span class="cert-year">Dec 2026</span>
                     </div>
-                    <h3>AI Fluency: Framework and Foundations</h3>
+                    <h3 class="cert-title">AI Fluency: Framework and Foundations</h3>
                     <p class="cert-program">Claude Academy</p>
                     <div class="cert-tags"><span>AI Fluency</span><span>AI Practice</span></div>
+                    <span class="cert-foot is-id" title="Credential ID 07fd7827ce25518f30a1da71fae4b03a">ID 07fd7827…</span>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="anthropic">
                     <div class="cert-top">
                         <span class="cert-issuer">Anthropic</span>
                         <span class="cert-year">Dec 2026</span>
                     </div>
-                    <h3>Claude 101</h3>
+                    <h3 class="cert-title">Claude 101</h3>
                     <p class="cert-program">Claude Academy</p>
                     <div class="cert-tags"><span>Claude</span><span>AI Tooling</span></div>
+                    <span class="cert-foot is-id" title="Credential ID aa1c3aa43f0bcb4327e84766e668caa9">ID aa1c3aa4…</span>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="bayt">
                     <div class="cert-top">
                         <span class="cert-issuer">Bayt.com</span>
                         <span class="cert-year">Oct 2026</span>
                     </div>
-                    <h3>Bayt.com Certified Recruiter</h3>
+                    <h3 class="cert-title">Bayt.com Certified Recruiter</h3>
                     <p class="cert-program">Valid through Oct 2027</p>
                     <div class="cert-tags"><span>Recruiting</span><span>HR Tech</span></div>
+                    <span class="cert-foot is-id" title="Credential ID BCR-2026-JHJ8BU4R">ID BCR-2026…</span>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">May 2024</span>
                     </div>
-                    <h3>Software Architecture &amp; Design of Modern Large Scale Systems</h3>
+                    <h3 class="cert-title">Software Architecture &amp; Design of Modern Large Scale Systems</h3>
                     <p class="cert-program">Scalable system design</p>
                     <div class="cert-tags"><span>System Design</span><span>Scalability</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-17276530-eee0-494b-a188-b9e73a6f62ba/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-17276530-eee0-494b-a188-b9e73a6f62ba/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Jun 2024</span>
                     </div>
-                    <h3>The Complete Cloud Computing Software Architecture Patterns</h3>
+                    <h3 class="cert-title">The Complete Cloud Computing Software Architecture Patterns</h3>
                     <p class="cert-program">Cloud architecture patterns</p>
                     <div class="cert-tags"><span>Cloud</span><span>Patterns</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-b5b8bf32-8147-43d2-9b88-402bbc84069e/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-b5b8bf32-8147-43d2-9b88-402bbc84069e/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Jan 2024</span>
                     </div>
-                    <h3>Architect SaaS Applications — Unique Challenges &amp; Solutions</h3>
+                    <h3 class="cert-title">Architect SaaS Applications — Unique Challenges &amp; Solutions</h3>
                     <p class="cert-program">Multi-tenant SaaS architecture</p>
                     <div class="cert-tags"><span>SaaS</span><span>Multi-tenancy</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-9c4afbd6-0931-4138-9adb-dbf35b67443c/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-9c4afbd6-0931-4138-9adb-dbf35b67443c/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Mar 2024</span>
                     </div>
-                    <h3>Fundamentals of Database Engineering</h3>
+                    <h3 class="cert-title">Fundamentals of Database Engineering</h3>
                     <p class="cert-program">Storage, indexing, and query internals</p>
                     <div class="cert-tags"><span>Databases</span><span>PostgreSQL</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-3f5e6f1b-2db7-48df-a604-9f29b2805e68/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-3f5e6f1b-2db7-48df-a604-9f29b2805e68/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Mar 2024</span>
                     </div>
-                    <h3>Practical Encryption</h3>
+                    <h3 class="cert-title">Practical Encryption</h3>
                     <p class="cert-program">Applied cryptography</p>
                     <div class="cert-tags"><span>Encryption</span><span>Security</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-629b5d31-0a7a-4d95-90d4-9f7e97a315e0/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-629b5d31-0a7a-4d95-90d4-9f7e97a315e0/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Feb 2024</span>
                     </div>
-                    <h3>Fundamentals of Network Engineering</h3>
+                    <h3 class="cert-title">Fundamentals of Network Engineering</h3>
                     <p class="cert-program">Networking fundamentals</p>
                     <div class="cert-tags"><span>Networking</span><span>TCP/IP</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-fa4fe9c1-46b9-478e-a37b-b6b271fcbf4b/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-fa4fe9c1-46b9-478e-a37b-b6b271fcbf4b/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Apr 2024</span>
                     </div>
-                    <h3>Software Testing Masterclass — From Novice to Expert</h3>
+                    <h3 class="cert-title">Software Testing Masterclass — From Novice to Expert</h3>
                     <p class="cert-program">Test design and quality practices</p>
                     <div class="cert-tags"><span>Testing</span><span>QA</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-af5ea5fb-ee39-43c9-9694-0a99a905ea19/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-af5ea5fb-ee39-43c9-9694-0a99a905ea19/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Jul 2024</span>
                     </div>
-                    <h3>Complete Vue.js 3 (Composition API, Vue Router, Vuex)</h3>
+                    <h3 class="cert-title">Complete Vue.js 3 (Composition API, Vue Router, Vuex)</h3>
                     <p class="cert-program">Modern frontend development</p>
                     <div class="cert-tags"><span>Vue.js</span><span>Frontend</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-9ebd652f-8051-45c1-b466-28389f82262c/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-9ebd652f-8051-45c1-b466-28389f82262c/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Feb 2024</span>
                     </div>
-                    <h3>Complete Introduction to Google/Looker Data Studio</h3>
+                    <h3 class="cert-title">Complete Introduction to Google/Looker Data Studio</h3>
                     <p class="cert-program">Data analysis and dashboards</p>
                     <div class="cert-tags"><span>Data Analysis</span><span>Dashboards</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-6f6fc019-b587-4842-856c-45a730971287/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-6f6fc019-b587-4842-856c-45a730971287/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Sep 2024</span>
                     </div>
-                    <h3>Business Writing &amp; Technical Writing Immersion</h3>
+                    <h3 class="cert-title">Business Writing &amp; Technical Writing Immersion</h3>
                     <p class="cert-program">Technical documentation</p>
                     <div class="cert-tags"><span>Technical Writing</span><span>Documentation</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-a5f3e8c9-8809-498e-874e-9f6e38876b64/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-a5f3e8c9-8809-498e-874e-9f6e38876b64/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Mar 2024</span>
                     </div>
-                    <h3>Master Google Sheets</h3>
+                    <h3 class="cert-title">Master Google Sheets</h3>
                     <p class="cert-program">Spreadsheet data modeling</p>
                     <div class="cert-tags"><span>Spreadsheets</span><span>Data</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-f145a8b6-b920-40a9-86e1-3c1a7c7393e7/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-f145a8b6-b920-40a9-86e1-3c1a7c7393e7/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
-
-                <article class="cert-card">
+                <article class="cert-card" data-issuer="udemy">
                     <div class="cert-top">
                         <span class="cert-issuer">Udemy</span>
                         <span class="cert-year">Jul 2024</span>
                     </div>
-                    <h3>Time Management Mastery: Do More, Stress Less</h3>
+                    <h3 class="cert-title">Time Management Mastery: Do More, Stress Less</h3>
                     <p class="cert-program">Prioritization and focus</p>
                     <div class="cert-tags"><span>Time Management</span><span>Working Style</span></div>
-                    <a class="cert-link" href="https://www.udemy.com/certificate/UC-bb976735-b526-46f6-a464-ac4181664917/" target="_blank" rel="noreferrer">Verify credential →</a>
+                    <a class="cert-foot" href="https://www.udemy.com/certificate/UC-bb976735-b526-46f6-a464-ac4181664917/" target="_blank" rel="noreferrer">Verify credential <span aria-hidden="true">↗</span></a>
                 </article>
             </div>
+
+            <div class="certs-progress" aria-hidden="true"><span id="certs-bar"></span></div>
         </section>
 
         <section id="articles">
@@ -1514,9 +1674,9 @@
                 }
 
                 carousels.medium.articles = articles.Medium;
-                carousels.devto.articles = articles['Dev.to'];
+                carousels.devto.articles = articles['Dev.to'].slice().reverse(); // oldest first so Dev.to doesn't mirror the Medium row
                 renderCarousel('medium', articles.Medium);
-                renderCarousel('devto', articles['Dev.to']);
+                renderCarousel('devto', carousels.devto.articles);
 
                 window.addEventListener('resize', () => {
                     renderCarousel('medium', carousels.medium.articles);
@@ -1529,6 +1689,107 @@
                 loading.innerText = '⚠️ Articles are temporarily unavailable. Check my Medium or Dev.to profile for the latest posts.';
             }
         }
+
+        // --- Certifications rail ---
+        function initCertsRail() {
+            const rail = document.getElementById('certs-rail');
+            if (!rail) return;
+
+            const bar = document.getElementById('certs-bar');
+            const pos = document.getElementById('certs-pos');
+            const prev = document.querySelector('.rail-btn[data-dir="-1"]');
+            const next = document.querySelector('.rail-btn[data-dir="1"]');
+            const cards = () => rail.querySelectorAll('.cert-card');
+            const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            const behavior = reduceMotion ? 'auto' : 'smooth';
+
+            const step = () => {
+                const first = cards()[0];
+                if (!first) return 320;
+                const gap = parseFloat(getComputedStyle(rail).columnGap) || 18;
+                return first.getBoundingClientRect().width + gap;
+            };
+
+            const update = () => {
+                const count = cards().length;
+                const max = rail.scrollWidth - rail.clientWidth;
+                const x = rail.scrollLeft;
+                const index = Math.min(count, Math.max(1, Math.round(x / step()) + 1));
+
+                if (pos) pos.textContent = `${String(index).padStart(2, '0')} / ${String(count).padStart(2, '0')}`;
+                if (prev) prev.disabled = x <= 2;
+                if (next) next.disabled = x >= max - 2;
+
+                if (bar) {
+                    const thumb = Math.min(1, rail.clientWidth / rail.scrollWidth);
+                    const progress = max > 0 ? x / max : 0;
+                    bar.style.width = (thumb * 100).toFixed(2) + '%';
+                    bar.style.marginLeft = (progress * (1 - thumb) * 100).toFixed(2) + '%';
+                }
+            };
+
+            [prev, next].forEach(button => {
+                if (!button) return;
+                button.addEventListener('click', () => {
+                    rail.scrollBy({ left: Number(button.dataset.dir) * step(), behavior });
+                });
+            });
+
+            rail.addEventListener('scroll', update, { passive: true });
+            window.addEventListener('resize', update);
+
+            rail.addEventListener('keydown', event => {
+                if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    rail.scrollBy({ left: (event.key === 'ArrowRight' ? 1 : -1) * step(), behavior });
+                }
+            });
+
+            let dragging = false;
+            let moved = false;
+            let startX = 0;
+            let startLeft = 0;
+
+            rail.addEventListener('pointerdown', event => {
+                if (event.pointerType === 'touch') return;
+                dragging = true;
+                moved = false;
+                startX = event.clientX;
+                startLeft = rail.scrollLeft;
+                rail.classList.add('is-dragging');
+                rail.setPointerCapture(event.pointerId);
+            });
+
+            rail.addEventListener('pointermove', event => {
+                if (!dragging) return;
+                const delta = event.clientX - startX;
+                if (Math.abs(delta) > 4) moved = true;
+                rail.scrollLeft = startLeft - delta;
+            });
+
+            const endDrag = event => {
+                if (!dragging) return;
+                dragging = false;
+                rail.classList.remove('is-dragging');
+                if (rail.hasPointerCapture?.(event.pointerId)) rail.releasePointerCapture(event.pointerId);
+                const size = step();
+                rail.scrollTo({ left: Math.round(rail.scrollLeft / size) * size, behavior });
+            };
+
+            rail.addEventListener('pointerup', endDrag);
+            rail.addEventListener('pointercancel', endDrag);
+
+            rail.addEventListener('click', event => {
+                if (!moved) return;
+                event.preventDefault();
+                event.stopPropagation();
+                moved = false;
+            }, true);
+
+            update();
+        }
+
+        initCertsRail();
 
         fetchArticles();
 
